@@ -1,4 +1,4 @@
-# Гранд Стрим
+# Grand of Melstroy
 
 **Играть:** https://spirtiii.github.io/GrandMelstroy/
 
