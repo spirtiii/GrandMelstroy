@@ -23,3 +23,9 @@
 **Радио:** в файле `pack.json` можно вписать ссылку на поток в поле `"radio": "https://..."`. Для этого открой файл на GitHub, нажми ✏️, вставь ссылку и сохрани через Commit.
 
 **Обновить игру:** загрузи новый `index.html` через **Add file → Upload files** и нажми Commit. Старый файл заменится.
+
+## APK для Android
+
+Скачать: https://github.com/spirtiii/GrandMelstroy/releases/latest/download/GrandMelstroy.apk
+
+APK собирается сам (GitHub Actions) после каждого обновления. Приложение открывает свежую версию игры с сайта, а без интернета — встроенную копию.

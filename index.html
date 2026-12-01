@@ -2717,7 +2717,7 @@ function spawnHare(){
 }
 function updateHares(dt){
   G.hareT=(G.hareT===undefined?5:G.hareT)-dt;
-  if(G.hareT<=0){G.hareT=5;if(Math.random()<.35&&hares.length<3)spawnHare();}
+  if(G.hareT<=0){G.hareT=5;if(Math.random()<.25&&hares.length<3)spawnHare();}
   for(let i=hares.length-1;i>=0;i--){
     const h=hares[i];h.t+=dt;h.sayT=Math.max(0,h.sayT-dt);h.hop+=dt*12;
     let dx=h.dx,dy=h.dy,sp=300;const px=h.x-pl.x,py=h.y-pl.y,pd=Math.hypot(px,py)||1;

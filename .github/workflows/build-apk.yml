@@ -1,0 +1,52 @@
+name: Собрать APK
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: apk
+  cancel-in-progress: true
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Положить игру внутрь приложения (для игры без интернета)
+        run: |
+          mkdir -p android/app/src/main/assets/www
+          cp index.html mqtt.min.js pack.json *.mp4 *.mp3 *.jpg *.woff2 *.png android/app/src/main/assets/www/
+
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '17'
+
+      - uses: gradle/actions/setup-gradle@v4
+        with:
+          gradle-version: '8.7'
+
+      - name: Сборка
+        working-directory: android
+        run: gradle assembleRelease --no-daemon -Pvc=${{ github.run_number }}
+
+      - name: Переименовать
+        run: cp android/app/build/outputs/apk/release/app-release.apk GrandMelstroy.apk
+
+      - name: Выложить APK
+        uses: softprops/action-gh-release@v2
+        with:
+          tag_name: apk
+          name: Grand of Melstroy — APK для Android
+          body: |
+            Скачай GrandMelstroy.apk ниже и открой файл на телефоне.
+            Приложение само открывает свежую версию игры с сайта, а без интернета — встроенную копию.
+            Сборка №${{ github.run_number }}.
+          files: GrandMelstroy.apk
+          make_latest: true
