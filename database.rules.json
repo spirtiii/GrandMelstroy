@@ -14,7 +14,13 @@
           ".read": "auth != null",
           "$ev": {
             ".write": "auth != null && (!data.exists() || data.child('f').val() === auth.uid)",
-            ".validate": "newData.child('f').val() === auth.uid && newData.child('k').isString() && (!newData.child('m').exists() || (newData.child('m').isString() && newData.child('m').val().length <= 80))"
+            ".validate": "newData.child('f').val() === auth.uid && newData.child('k').isString() && (!newData.child('m').exists() || (newData.child('m').isString() && newData.child('m').val().length <= 120))"
+          }
+        },
+        "npc": {
+          ".read": "auth != null",
+          "$uid": {
+            ".write": "auth != null && auth.uid === $uid"
           }
         }
       }
