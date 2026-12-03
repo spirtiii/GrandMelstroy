@@ -1,10 +1,9 @@
-// Настройки онлайна (Firebase). Как заполнить — смотри README.md, шаг 2.
-// Скопируй значения из Firebase Console → Настройки проекта → Твои приложения → Web-приложение.
+// Настройки онлайна (Firebase) проекта grandofmellstroy.
 // Эти ключи не секретные: их видно любому браузеру, защита сделана правилами базы (database.rules.json).
 window.FIREBASE_CONFIG = {
-  apiKey: "ВСТАВЬ_СЮДА",
-  authDomain: "",
-  databaseURL: "",
-  projectId: "",
-  appId: ""
+  apiKey: "AIzaSyCd2eIpBJ6h_gJuIrADqtfk2n5W9hVJzhg",
+  authDomain: "grandofmellstroy.firebaseapp.com",
+  databaseURL: "https://grandofmellstroy-default-rtdb.europe-west1.firebasedatabase.app",
+  projectId: "grandofmellstroy",
+  appId: "1:602772990059:web:769d0d35e29084a398a92e"
 };

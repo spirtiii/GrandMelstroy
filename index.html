@@ -3746,15 +3746,16 @@ async function netFirebase(room){
   const app=A.getApps().length?A.getApp():A.initializeApp(cfg);
   const auth=Au.getAuth(app),cred=await Au.signInAnonymously(auth),uid=cred.user.uid,db=D.getDatabase(app);
   D.goOnline(db);
-  const meRef=D.ref(db,'rooms/'+room+'/players/'+uid),plRef=D.ref(db,'rooms/'+room+'/players'),evRef=D.ref(db,'rooms/'+room+'/events'),npcRef=D.ref(db,'rooms/'+room+'/npc/'+uid),npcAll=D.ref(db,'rooms/'+room+'/npc');
+  const meRef=D.ref(db,'rooms/'+room+'/players/'+uid),plRef=D.ref(db,'rooms/'+room+'/players'),evRef=D.ref(db,'rooms/'+room+'/events'),npcRef=D.ref(db,'rooms/'+room+'/npc/'+uid),npcAll=D.ref(db,'rooms/'+room+'/npc'),lbRef=D.ref(db,'lb');
   await D.onDisconnect(meRef).remove();D.onDisconnect(npcRef).remove();
   const seen=new Set(Object.keys((await D.get(evRef)).val()||{}));
   const offs=[
     D.onChildAdded(plRef,s=>netPeer(s.key,s.val())),D.onChildChanged(plRef,s=>netPeer(s.key,s.val())),D.onChildRemoved(plRef,s=>netGone(s.key)),
-    D.onChildAdded(evRef,s=>{if(seen.has(s.key))return;netEvent(s.val());}),D.onChildAdded(npcAll,s=>npcRecv22(s.key,s.val())),D.onChildChanged(npcAll,s=>npcRecv22(s.key,s.val()))
+    D.onChildAdded(evRef,s=>{if(seen.has(s.key))return;netEvent(s.val());}),D.onChildAdded(npcAll,s=>npcRecv22(s.key,s.val())),D.onChildChanged(npcAll,s=>npcRecv22(s.key,s.val())),
+    D.onChildAdded(lbRef,s=>{try{lbRecv(s.val());}catch(e){}}),D.onChildChanged(lbRef,s=>{try{lbRecv(s.val());}catch(e){}})
   ];
   return{id:uid,
-    send:s=>{D.set(meRef,s).catch(()=>{});},npc:s=>{D.set(npcRef,s).catch(()=>{});},
+    send:s=>{D.set(meRef,s).catch(()=>{});},npc:s=>{D.set(npcRef,s).catch(()=>{});},lb:r=>{if(/^[a-z0-9]{1,20}$/.test(r.pid))D.set(D.ref(db,'lb/'+r.pid),r).catch(()=>{});},
     emit:e=>{const r=D.push(evRef,e);setTimeout(()=>{D.remove(r).catch(()=>{});},15000);},
     close:()=>{offs.forEach(f=>{try{f();}catch(e){}});D.remove(meRef).catch(()=>{});D.remove(npcRef).catch(()=>{});setTimeout(()=>{try{D.goOffline(db);}catch(e){}},300);}};
 }
@@ -7543,6 +7544,7 @@ function hostTick22(dt){if(!isHost22()){W22.host=null;return;}
 function worldRecv22(e){if(isHost22()&&e.f>NET.id)return;W22.host=e.f;
   const clk=+e.clk;if(isFinite(clk)){let d=clk-(G.clock||0);if(d>12)d-=24;if(d<-12)d+=24;if(Math.abs(d)>.08)G.clock=((clk%24)+24)%24;}
   if(['clear','rain','fog'].includes(e.wx)&&e.wx!==G.weather){G.weather=e.wx;if(e.wx!=='clear')toast(e.wx==='rain'?'На сервере пошёл дождь — дороги скользкие':'Сервер затянуло туманом','');}
+  if(!Array.isArray(e.drops))e.drops=[];
   if(Array.isArray(e.drops))W22.drops=e.drops.slice(0,5).filter(d=>d&&isFinite(d.x)&&isFinite(d.y)&&typeof d.id==='string').map(d=>({id:d.id.slice(0,12),x:+d.x,y:+d.y,k:String(d.k||'cash'),rg:+d.rg||0,a:clamp(+d.a||0,0,9000)}));
   if(e.koth&&isFinite(e.koth.x)){const K=e.koth;W22.koth={id:String(K.id).slice(0,12),x:+K.x,y:+K.y,r:clamp(+K.r||250,100,400),rg:+K.rg||0,rem:clamp(+K.rem||0,0,120)};}else W22.koth=null;}
 {const o=updateWeather;updateWeather=function(dt){if(NET.on&&!isHost22())return;o(dt);};}
@@ -7661,6 +7663,8 @@ function hudTick22(){hud22();if(NET.on&&$('online').style.display==='flex'&&!(G.
 /* kill event carries the bounty */
 function bounty22(){const st=Math.ceil(G.heat-.01);return st>=3?st*1000:0;}
 
+if(!window.FIREBASE_CONFIG||!window.FIREBASE_CONFIG.apiKey||/ВСТАВЬ/.test(window.FIREBASE_CONFIG.apiKey))window.FIREBASE_CONFIG={apiKey:"AIzaSyCd2eIpBJ6h_gJuIrADqtfk2n5W9hVJzhg",authDomain:"grandofmellstroy.firebaseapp.com",databaseURL:"https://grandofmellstroy-default-rtdb.europe-west1.firebasedatabase.app",projectId:"grandofmellstroy",appId:"1:602772990059:web:769d0d35e29084a398a92e"};
+{const o=netStart;netStart=async function(kind){await o(kind);if(!NET.on&&kind==='fb'){onStatusUpd('Firebase не отвечает, подключаемся к запасному серверу…');await o('mqtt');if(NET.on)toast('Онлайн через запасной сервер','');}};}
 /* ================= v23: shared NPCs, Mellstroy peers, car PvP, crews, airfield & plane jobs ================= */
 /* ---------- extra state fields ---------- */
 function wearStr23(){const W2=(G.x14&&G.x14.wear)||{};return Object.keys(W2).filter(k=>W2[k]===2).join(',');}

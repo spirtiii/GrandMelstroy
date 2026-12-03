@@ -24,6 +24,13 @@
           }
         }
       }
+    },
+    "lb": {
+      ".read": "auth != null",
+      "$pid": {
+        ".write": "auth != null",
+        ".validate": "$pid.matches(/^[a-z0-9]{1,20}$/) && newData.child('n').isString() && newData.child('n').val().length <= 18 && newData.child('best').isNumber()"
+      }
     }
   }
 }
