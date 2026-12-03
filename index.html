@@ -3,15 +3,24 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
-<title>Grand of Melstroy</title>
-<meta name="description" content="Grand of Melstroy — браузерная мини-GTA про стримера в русском городе. Играй с телефона и с компа, в одиночку или онлайн с друзьями.">
+<title>Grand of Mellstroy — мини-GTA про Меллстроя | играть онлайн бесплатно</title>
+<meta name="description" content="Grand of Mellstroy (Grand of Melstroy) — бесплатная браузерная мини-GTA про стримера Меллстроя в русском городе и деревне. Тачки, такси, полиция, онлайн с друзьями. Играй с телефона, с компа или скачай APK.">
+<meta name="keywords" content="Grand of Mellstroy, Grand of Melstroy, Grand Mellstroy, Гранд оф Меллстрой, Меллстрой игра, Мелстрой игра, Mellstroy game, мини GTA, браузерная игра">
+<meta name="robots" content="index,follow,max-image-preview:large">
+<link rel="canonical" href="https://spirtiii.github.io/GrandMelstroy/">
+<!--GSV-->
 <meta name="theme-color" content="#0e1117">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
-<meta property="og:title" content="Grand of Melstroy">
-<meta property="og:description" content="Мини-GTA про стримера: тачки, зайцы «Пэтрык», гусь, онлайн с друзьями.">
-<meta property="og:image" content="icon-512.png">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Grand of Mellstroy">
+<meta property="og:url" content="https://spirtiii.github.io/GrandMelstroy/">
+<meta property="og:title" content="Grand of Mellstroy — мини-GTA про Меллстроя">
+<meta property="og:description" content="Бесплатная мини-GTA про стримера: тачки, трамплины, такси, менты, село и онлайн с друзьями. Играй прямо в браузере.">
+<meta property="og:image" content="https://spirtiii.github.io/GrandMelstroy/icon-512.png">
+<meta name="twitter:card" content="summary">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"VideoGame","name":"Grand of Mellstroy","alternateName":["Grand of Melstroy","Grand Mellstroy","Гранд оф Меллстрой"],"url":"https://spirtiii.github.io/GrandMelstroy/","image":"https://spirtiii.github.io/GrandMelstroy/icon-512.png","description":"Бесплатная браузерная мини-GTA про стримера Меллстроя: город, деревня, машины, полиция и онлайн.","genre":["Action","Open world"],"gamePlatform":["Web browser","Android"],"inLanguage":["ru","en","de"],"applicationCategory":"Game","operatingSystem":"Any","offers":{"@type":"Offer","price":"0","priceCurrency":"RUB"}}</script>
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="icon" type="image/png" href="icon-192.png">
 <link rel="apple-touch-icon" href="icon-192.png">
@@ -20,6 +29,7 @@
 <script src="firebase-config.js"></script>
 </head>
 <body>
+<noscript><h1>Grand of Mellstroy (Grand of Melstroy)</h1><p>Бесплатная браузерная мини-GTA про стримера Меллстроя: город и деревня, машины и мотоциклы, трамплины, такси, полиция, казино, онлайн с друзьями. Для игры включи JavaScript. Android-версия: <a href="https://github.com/spirtiii/GrandMelstroy/releases/latest/download/GrandMelstroy.apk">скачать APK</a>.</p></noscript>
 <style>
 /* Layout: full-bleed canvas city, HUD panels pinned to corners, thumbs-only controls at the bottom */
 :root{
@@ -4172,7 +4182,7 @@ function i18nAll(n){
 function setLang6(l){
   l=l==='ru'||l==='de'?l:'en';if(l===LANG6&&I18N_OBS)return;
   LANG6=l;I18N_C.clear();document.documentElement.lang=l;i18nAll(document.body);
-  document.title='Grand of Melstroy';
+  document.title='Grand of Mellstroy — мини-GTA про Меллстроя';
   for(const b of document.querySelectorAll('[data-lang]'))b.classList.toggle('on',b.dataset.lang===l);
 }
 var I18N_OBS=null;

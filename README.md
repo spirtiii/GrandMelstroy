@@ -1,4 +1,6 @@
-# Grand of Melstroy
+# Grand of Mellstroy (Grand of Melstroy)
+
+Бесплатная браузерная мини-GTA про стримера Меллстроя: город и деревня, машины и мотоциклы, трамплины, такси, полиция, онлайн с друзьями.
 
 **Играть:** https://spirtiii.github.io/GrandMelstroy/
 
