@@ -9256,7 +9256,7 @@ function renderSettings(){const Bx=$('setBody');Bx.innerHTML='';const tab=SET.ta
     sw('Показывать FPS','Счётчик кадров в углу','fps');
   }else if(tab==='snd'){
     rng('Звуки','vol');rng('Радио в машине','radio');rng('Фоновая музыка','music');
-    if(!window.STORE)sw('Видео-реакции Мелстроя','Короткие видео при трюках, драках и донатах','vpack');
+    if(!window.STORE||window.STOREPACK)sw('Видео-реакции Мелстроя','Короткие видео при трюках, драках и донатах','vpack');
     seg('Размер героя и видео','','vsize',[[.75,'Меньше'],[1,'Обычно'],[1.35,'Больше']]);
   }else if(tab==='ctl'){
     sw('Крупные кнопки','Удобнее на маленьком экране','big');
@@ -10804,7 +10804,7 @@ setTimeout(()=>adInit34(),500);
 const STORE34=(typeof window!=='undefined'&&window.STORE)||'';
 if(STORE34){
   // no third-party media, live radio, online or links in store builds
-  vpPackLoad=function(){};SET.vpack=false;
+  if(!window.STOREPACK){vpPackLoad=function(){};SET.vpack=false;}
   for(let i=STATIONS.length-1;i>=0;i--)if(STATIONS[i].live||STATIONS[i].custom||STATIONS[i].url)STATIONS.splice(i,1);RADIO.st=0;medvedUI8=function(){};
   {const st=document.createElement('style');st.textContent='#bOnline,#bPauseOn,#bMyApk,[data-store-hide]{display:none!important}';document.head.appendChild(st);}
   if(!localStorage.getItem('gs_store_init')){try{localStorage.setItem('gs_store_init','1');}catch(e){}G.blood=SET.blood=false;try{saveSet();}catch(e){}}
@@ -10833,6 +10833,7 @@ adInit34=function(){try{
 {const o=adInter34;adInter34=function(){if(AD34.p!=='poki')return o();if(!AD34.ready||AD34.busy||performance.now()-AD34.lastInt<180000)return;AD34.lastInt=performance.now();AD34.busy=true;adMute34(true);sdkGameplay34();
   PokiSDK.commercialBreak().then(()=>{AD34.busy=false;adMute34(false);}).catch(()=>{AD34.busy=false;adMute34(false);});};}
 {const o=draw;draw=function(){o();if(SDK34.on){sdkGameplay34();if(!SDK34.ready&&G.state==='menu')sdkReady34();}};}
+{const o=civilAI;civilAI=function(c,dt){if(!c.from||!c.to){c.vx*=.95;c.vy*=.95;c.spd=0;return;}o(c,dt);};}
 
 
 /* ================= screens & loop ================= */
