@@ -321,7 +321,7 @@ input,textarea{-webkit-user-select:text;user-select:text}
     </div>
     <div class="best" id="best"></div>
     <div class="mticker"><div class="mtk" id="mtk21"></div></div>
-    <div class="mver">v35.2 · меню локаций 🌍, такси между локациями, указатели выездов</div>
+    <div class="mver">v35.3 · промокоды 🎁 и наш Telegram-канал 📢</div>
   </div>
   <div id="ctrl21" class="screen sheet">
     <div class="sheetbox panel">
@@ -11295,6 +11295,46 @@ if(STORE34){
   {const o=togglePause;togglePause=function(){const was=G.state;o();if(was==='pause'&&G.state==='play')setTimeout(adInter34,150);};}
   {let last=-1;const o=storyTick;storyTick=function(dt){const s=G.story&&G.story.step;o(dt);if(G.story&&last>=0&&G.story.step>s)setTimeout(adInter34,2500);last=G.story?G.story.step:-1;};}
 }
+
+/* ================= v35.3: promo codes + Telegram channel ================= */
+const TG36='https://t.me/GrandOfMellstroy';
+const PW36=['KRIVO','DONATY','HYPE','ZHIGA','TURBO','DRIFT','VZLET','SHAURMA','MOST47','YAHTA','GUSI','RADAR','PETRYK','STRIM','KOMBAIN','OMON','VERTOLET','LIVE247','ARMRESTLING','KAIF','EFIR','CHAT','BOOM','POGONYA','TAPOK','KRYSHA'];
+const PT36=Date.UTC(2026,11,7);
+const L36b=(ru,en,de)=>{const l=(typeof SET!=='undefined'&&SET.lang)||'ru';return l==='ru'?ru:l==='de'?(de||en):en;};
+function pcUsed36(){try{return JSON.parse(localStorage.getItem('gs_promo36')||'[]');}catch(e){return[];}}
+function pcCheck36(raw){const c=String(raw||'').trim().toUpperCase().replace(/[^A-Z0-9]/g,'');if(!c)return null;
+  if(c==='MELLSTROY')return{c,amt:10000};
+  const wk=Math.floor((Date.now()-PT36)/6048e5),i=PW36.indexOf(c);
+  if(i>=0&&(i===wk||i===wk-1))return{c,amt:5000};
+  if(i>=0&&i<wk)return{c,bad:'old'};return{c,bad:'no'};}
+function pcGive36(amt){if(G.mode&&G.state!=='menu'){G.money+=amt;try{sfx('don');}catch(e){}try{floatTxt(pl.x,pl.y-40,'+'+fmt(amt)+' ₽','#ffd23f',20);}catch(e){}}
+  else{try{localStorage.setItem('gs_promoPend36',String((+localStorage.getItem('gs_promoPend36')||0)+amt));}catch(e){}}}
+{const o=startMode;startMode=function(){const r=o.apply(this,arguments);try{const p=+localStorage.getItem('gs_promoPend36')||0;if(p>0){localStorage.removeItem('gs_promoPend36');setTimeout(()=>{G.money+=p;try{sfx('don');}catch(e){}toast(L36b('<b>🎁 Промокод: +'+fmt(p)+' ₽</b>','<b>🎁 Promo code: +'+fmt(p)+' ₽</b>','<b>🎁 Promocode: +'+fmt(p)+' ₽</b>'),'');},1500);}}catch(e){}return r;};}
+function openPromo36(){let el=$('promo36');if(el)el.remove();el=document.createElement('div');el.id='promo36';
+  el.style.cssText='position:fixed;inset:0;z-index:200;display:flex;align-items:center;justify-content:center;background:rgba(0,0,0,.6);padding:16px';
+  const tg=!STORE34;
+  el.innerHTML='<div class="panel" style="width:min(92vw,420px);padding:18px;border-radius:18px;text-align:center"><div style="font:800 22px Rubik,sans-serif;margin-bottom:6px">🎁 '+L36b('Промокод','Promo code','Promocode')+'</div>'+
+   '<div style="opacity:.8;font-size:14px;margin-bottom:12px">'+(tg?L36b('Новые коды каждую неделю — в нашем Telegram-канале','New codes every week in our Telegram channel','Jede Woche neue Codes in unserem Telegram-Kanal'):L36b('Введи код и получи деньги в игре','Enter a code to get in-game money','Gib einen Code ein und erhalte Spielgeld'))+'</div>'+
+   '<input id="promo36in" maxlength="20" autocomplete="off" autocapitalize="characters" spellcheck="false" style="width:100%;box-sizing:border-box;font:700 20px Rubik,sans-serif;text-align:center;letter-spacing:2px;padding:12px;border-radius:12px;border:2px solid #ffd23f;background:#1b1530;color:#fff;text-transform:uppercase" placeholder="CODE">'+
+   '<div id="promo36msg" style="min-height:22px;margin:10px 0;font-weight:700"></div>'+
+   '<div style="display:flex;gap:8px;justify-content:center;flex-wrap:wrap"><button class="btn" id="promo36ok" type="button">'+L36b('АКТИВИРОВАТЬ','REDEEM','EINLÖSEN')+'</button>'+(tg?'<button class="btn alt" id="promo36tg" type="button">📢 Telegram</button>':'')+'<button class="btn ghost" id="promo36x" type="button">'+L36b('Закрыть','Close','Schließen')+'</button></div></div>';
+  document.body.appendChild(el);const inp=$('promo36in'),msg=$('promo36msg');
+  const stop=e=>e.stopPropagation();['keydown','keyup','keypress'].forEach(t=>inp.addEventListener(t,stop));
+  const go=()=>{const r=pcCheck36(inp.value);if(!r){return;}const used=pcUsed36();
+    if(r.bad){msg.style.color='#ff6b6b';msg.textContent=r.bad==='old'?L36b('Код уже истёк 😢 Свежий — в канале','This code has expired 😢','Dieser Code ist abgelaufen 😢'):L36b('Нет такого кода','Unknown code','Unbekannter Code');return;}
+    if(used.includes(r.c)){msg.style.color='#ff6b6b';msg.textContent=L36b('Этот код уже активирован','Code already used','Code bereits benutzt');return;}
+    used.push(r.c);try{localStorage.setItem('gs_promo36',JSON.stringify(used));}catch(e){}pcGive36(r.amt);msg.style.color='#4ade80';
+    msg.textContent='+'+fmt(r.amt)+' ₽ '+(G.mode&&G.state!=='menu'?'✅':L36b('— начислим при старте игры ✅','— added when you start ✅','— beim Start gutgeschrieben ✅'));inp.value='';};
+  $('promo36ok').onclick=go;inp.addEventListener('keydown',e=>{if(e.key==='Enter')go();});$('promo36x').onclick=()=>el.remove();el.addEventListener('click',e=>{if(e.target===el)el.remove();});
+  if(tg)$('promo36tg').onclick=()=>{try{window.open(TG36,'_blank');}catch(e){}};setTimeout(()=>inp.focus(),50);}
+function ui36(){
+  const row=document.querySelector('#menu .mbtns');if(row&&!$('bPromo36')){const r=document.createElement('div');r.className='mrow';r.id='row36';
+    r.innerHTML='<button class="btn ghost" id="bPromo36" type="button"></button>'+(STORE34?'':'<button class="btn ghost" id="bTg36" type="button" style="color:#5ec8ff">📢 Telegram</button>');row.appendChild(r);
+    $('bPromo36').onclick=openPromo36;if($('bTg36'))$('bTg36').onclick=()=>{try{window.open(TG36,'_blank');}catch(e){}};}
+  const pz=$('pause');if(pz&&!$('bPromoP36')){const b=document.createElement('button');b.className='btn ghost';b.id='bPromoP36';b.type='button';b.onclick=openPromo36;const ref=$('bPauseSet');ref?ref.after(b):pz.appendChild(b);}
+  const t='🎁 '+L36b('Промокод','Promo code','Promocode');if($('bPromo36'))$('bPromo36').textContent=t;if($('bPromoP36'))$('bPromoP36').textContent=t;}
+{const o=setLang6;setLang6=function(){const r=o.apply(this,arguments);try{ui36();}catch(e){}return r;};}
+setTimeout(()=>{try{ui36();}catch(e){}},0);
 
 
 /* ================= screens & loop ================= */
