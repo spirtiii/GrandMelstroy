@@ -321,7 +321,7 @@ input,textarea{-webkit-user-select:text;user-select:text}
     </div>
     <div class="best" id="best"></div>
     <div class="mticker"><div class="mtk" id="mtk21"></div></div>
-    <div class="mver">v35.3 · промокоды 🎁 и наш Telegram-канал 📢</div>
+    <div class="mver">v36 · новые тачки 🏎, тюнинг, достижения 🏆, быстрая загрузка</div>
   </div>
   <div id="ctrl21" class="screen sheet">
     <div class="sheetbox panel">
@@ -2491,7 +2491,7 @@ $('sndList').addEventListener('click',e=>{
   if(t.dataset.del){const k=t.dataset.del;delete CUSTRAW[k];delete CUST[k];idbDel(k);renderSnd();}
   else if(t.dataset.play){initAudio();testSlot(t.dataset.play);}
 });
-(function(){store('gs_face','');FACE=null;updAvatar();$('sname').textContent=G.name;idbAll().then(o=>{for(const k in o){try{idbDel(k);}catch(e){}}vpPackLoad();renderSnd();});})();
+(function(){store('gs_face','');FACE=null;updAvatar();$('sname').textContent=G.name;idbAll().then(o=>{for(const k in o){try{idbDel(k);}catch(e){}}window.__packGo=()=>{if(window.__packDone)return;window.__packDone=1;vpPackLoad();};setTimeout(window.__packGo,20000);renderSnd();});})();
 
 /* ================= v3: district generation ================= */
 function genPanel(k,g,gr){
@@ -11309,7 +11309,7 @@ function pcCheck36(raw){const c=String(raw||'').trim().toUpperCase().replace(/[^
   if(i>=0&&i<wk)return{c,bad:'old'};return{c,bad:'no'};}
 function pcGive36(amt){if(G.mode&&G.state!=='menu'){G.money+=amt;try{sfx('don');}catch(e){}try{floatTxt(pl.x,pl.y-40,'+'+fmt(amt)+' ₽','#ffd23f',20);}catch(e){}}
   else{try{localStorage.setItem('gs_promoPend36',String((+localStorage.getItem('gs_promoPend36')||0)+amt));}catch(e){}}}
-{const o=startMode;startMode=function(){const r=o.apply(this,arguments);try{const p=+localStorage.getItem('gs_promoPend36')||0;if(p>0){localStorage.removeItem('gs_promoPend36');setTimeout(()=>{G.money+=p;try{sfx('don');}catch(e){}toast(L36b('<b>🎁 Промокод: +'+fmt(p)+' ₽</b>','<b>🎁 Promo code: +'+fmt(p)+' ₽</b>','<b>🎁 Promocode: +'+fmt(p)+' ₽</b>'),'');},1500);}}catch(e){}return r;};}
+{const o=startMode;startMode=function(){const r=o.apply(this,arguments);try{setTimeout(()=>{try{window.__packGo&&window.__packGo();}catch(e){}},2500);}catch(e){}try{const p=+localStorage.getItem('gs_promoPend36')||0;if(p>0){localStorage.removeItem('gs_promoPend36');setTimeout(()=>{G.money+=p;try{sfx('don');}catch(e){}toast(L36b('<b>🎁 Промокод: +'+fmt(p)+' ₽</b>','<b>🎁 Promo code: +'+fmt(p)+' ₽</b>','<b>🎁 Promocode: +'+fmt(p)+' ₽</b>'),'');},1500);}}catch(e){}return r;};}
 function openPromo36(){let el=$('promo36');if(el)el.remove();el=document.createElement('div');el.id='promo36';
   el.style.cssText='position:fixed;inset:0;z-index:200;display:flex;align-items:center;justify-content:center;background:rgba(0,0,0,.6);padding:16px';
   const tg=!STORE34;
@@ -11335,6 +11335,115 @@ function ui36(){
   const t='🎁 '+L36b('Промокод','Promo code','Promocode');if($('bPromo36'))$('bPromo36').textContent=t;if($('bPromoP36'))$('bPromoP36').textContent=t;}
 {const o=setLang6;setLang6=function(){const r=o.apply(this,arguments);try{ui36();}catch(e){}return r;};}
 setTimeout(()=>{try{ui36();}catch(e){}},0);
+
+/* ================= v36: new cars, tuning, achievements, TG promo ================= */
+/* ---------- new cars ---------- */
+CARTYPES.drift36={name:'Корч S13',desc:'Создан для дрифта: очки дрифта ×2',len:100,wid:48,vmax:660,acc:900,hp:95,style:'sport',price:14000,col:'#fdd835'};
+CARTYPES.bike36={name:'Спортбайк «Ракета»',desc:'Самое быстрое на двух колёсах',len:62,wid:22,vmax:860,acc:1400,hp:40,style:'moto',price:20000,col:'#e53935'};
+CARTYPES.cyber36={name:'Кибер-Ведро',desc:'Электро-пикап из будущего. Почти неубиваемый',len:112,wid:56,vmax:700,acc:1250,hp:220,style:'boxy',price:32000,col:'#b0bec5'};
+{const o=driftBank35;driftBank35=function(crash){if(!crash&&pl.car&&pl.car.type==='drift36')DR35.pts*=2;const p=Math.round(DR35.pts);const r=o.apply(this,arguments);if(!crash&&p>=40)ach36ev('drift',p);return r;};}
+/* ---------- tuning v36 ---------- */
+function tuneExtra36(c){const T=c.tune||{},set=(k,v,pr,msg)=>()=>{if(G.money<pr)return'Не хватает денег.';G.money-=pr;c.tune=c.tune||{};c.tune[k]=v;tuneCar(c);sfx('pick');hype(4);if(msg)floatTxt(c.x,c.y-50,msg,'#ffd23f',20);setTimeout(()=>openTune10(c),0);};
+  return[[T.tint36?'Тонировка — уже стоит':'Тонировка в ноль — 2 000 ₽',()=>{if(T.tint36)return'Уже стоит.';return set('tint36',1,2000,'Ничего не видно 😎')();}],
+    [T.decal36?'Наклейка MELLSTROY — уже стоит':'Наклейка MELLSTROY на крышу — 2 500 ₽',()=>{if(T.decal36)return'Уже стоит.';return set('decal36',1,2500,'MELLSTROY!')();}],
+    [T.strobe36?'Стробоскопы — уже стоят':'Стробоскопы красно-синие — 25 000 ₽',()=>{if(T.strobe36)return'Уже стоят.';return set('strobe36',1,25000,'ВИУ-ВИУ!')();}]];}
+{const o=openTune10;openTune10=function(c){const ts=talkSet;talkSet=function(who,line,opts){talkSet=ts;opts.splice(Math.max(0,opts.length-1),0,...tuneExtra36(c));return ts(who,line,opts);};try{o(c);}finally{talkSet=ts;}};}
+{const o=drawCar;drawCar=function(c){o(c);const T=c.tune;if(!T||c.burnt||!(T.tint36||T.decal36||T.strobe36))return;const L=c.len,W=c.wid;ctx.save();ctx.translate(c.x,c.y);ctx.rotate(c.ang);
+  if(T.tint36){ctx.fillStyle='rgba(8,8,12,.78)';ctx.fillRect(L*.08,-W/2+5,L*.13,W-10);ctx.fillRect(-L*.3,-W/2+5,L*.1,W-10);}
+  if(T.decal36&&W>30){ctx.save();ctx.fillStyle='#ffd23f';ctx.strokeStyle='rgba(0,0,0,.6)';ctx.lineWidth=2;ctx.font='900 '+Math.round(W*.26)+'px Rubik,sans-serif';ctx.textAlign='center';ctx.textBaseline='middle';ctx.strokeText('MELLSTROY',-L*.06,0);ctx.fillText('MELLSTROY',-L*.06,0);ctx.restore();}
+  if(T.strobe36){const ph=Math.floor(performance.now()/120)%2;ctx.fillStyle=ph?'#ff1744':'#2979ff';ctx.globalAlpha=.95;ctx.fillRect(-4,-W/2+6,8,W/2-6);ctx.fillStyle=ph?'#2979ff':'#ff1744';ctx.fillRect(-4,0,8,W/2-6);
+    ctx.globalAlpha=.18;ctx.fillStyle=ph?'#ff1744':'#2979ff';ctx.beginPath();ctx.arc(0,0,L*.75,0,TAU);ctx.fill();}
+  ctx.restore();};}
+/* ---------- achievements & records ---------- */
+const ACH36=[
+ ['m10k','💰','Первые деньги','First money','Накопи 10 000 ₽','Have 10,000 ₽',2000],
+ ['m100k','💰','Богатый стример','Rich streamer','Накопи 100 000 ₽','Have 100,000 ₽',10000],
+ ['m1m','🤑','Миллионер','Millionaire','Накопи 1 000 000 ₽','Have 1,000,000 ₽',50000],
+ ['v500','👀','Пошла жара','Heating up','500 зрителей','500 viewers',2000],
+ ['v2k','📈','Топ стрима','Top stream','2 000 зрителей','2,000 viewers',8000],
+ ['v10k','🔥','Легенда эфира','Stream legend','10 000 зрителей','10,000 viewers',30000],
+ ['h3','🚓','В розыске','Wanted','3 звезды розыска','3-star wanted level',3000],
+ ['h5','🚨','Враг государства','Public enemy','5 звёзд розыска','5-star wanted level',10000],
+ ['r_village','🐔','Деревенский','Country boy','Доберись до Кривых Гусей','Reach Krivye Gusi',2000],
+ ['r_road','🛣','Дальнобой','Road trip','Выезд на трассу М-12','Drive the M-12 highway',2000],
+ ['r_sea','🏖','Курортник','Beach bum','Доберись до моря','Reach the seaside',2000],
+ ['r_air','✈️','Пассажир','Frequent flyer','Доберись до аэропорта','Reach the airport',2000],
+ ['r_all','🗺','Путешественник','Explorer','Побывай во всех 5 локациях','Visit all 5 locations',15000],
+ ['car','🚗','Угонщик','Car thief','Сядь в любую тачку','Get into a car',500],
+ ['hyper','🏎','Мелстрой GT','Hypercar','Прокатись на Мелстрой GT','Drive the Mellstroy GT',8000],
+ ['heli','🚁','Пилот','Pilot','Полетай на вертолёте','Fly a helicopter',8000],
+ ['boat','🚤','Капитан','Captain','Выйди в море на лодке или гидроцикле','Ride a boat or jet ski',3000],
+ ['s150','💨','Скорость','Speed','Разгонись до 150 км/ч','Reach 150 km/h',3000],
+ ['s250','⚡','Ракета','Rocket','Разгонись до 250 км/ч','Reach 250 km/h',12000],
+ ['d500','🌀','Дрифтер','Drifter','Дрифт на 500 очков','A 500-point drift',4000],
+ ['d5k','🏁','Король дрифта','Drift king','5 000 очков дрифта всего','5,000 drift points total',15000],
+ ['ko10','👊','Драчун','Brawler','10 нокаутов','10 knockouts',3000],
+ ['ko100','🥊','Гроза района','Neighbourhood menace','100 нокаутов','100 knockouts',15000],
+ ['jump','🛫','Каскадёр','Stuntman','Сделай трюк на трамплине','Do a ramp stunt',3000],
+ ['t10','⏱','Марафон','Marathon','10 минут в эфире за раз','10 minutes live in one go',5000],
+ ['t60','📺','Стример года','Streamer of the year','60 минут в эфире всего','60 minutes live in total',20000],
+ ['night','🌙','Ночной гонщик','Night rider','Катайся на тачке с 0 до 5 утра','Drive between 0 and 5 am',3000],
+ ['turbo','🔧','Полный фарш','Fully loaded','Турбина 3/3 на своей тачке','Turbo 3/3 on your car',8000],
+ ['promo','🎁','Халявщик','Freeloader','Активируй промокод','Redeem a promo code',2000],
+ ['tg','📢','Свой человек','Insider','Загляни в наш Telegram','Visit our Telegram',5000]];
+const A36={got:{},st:{},sess:0};
+try{A36.got=JSON.parse(localStorage.getItem('gs_ach36')||'{}')||{};A36.st=JSON.parse(localStorage.getItem('gs_st36')||'{}')||{};}catch(e){}
+function ach36save(){try{localStorage.setItem('gs_ach36',JSON.stringify(A36.got));localStorage.setItem('gs_st36',JSON.stringify(A36.st));}catch(e){}}
+function ach36list(){return ACH36.filter(a=>!(STORE34&&a[0]==='tg'));}
+function ach36give(id){if(A36.got[id])return;const a=ACH36.find(x=>x[0]===id);if(!a||(STORE34&&id==='tg'))return;A36.got[id]=Date.now();ach36save();
+  if(G.mode&&G.state!=='menu'){G.money+=a[6];}else{try{localStorage.setItem('gs_promoPend36',String((+localStorage.getItem('gs_promoPend36')||0)+a[6]));}catch(e){}}
+  try{sfx('don');}catch(e){}const n=Object.keys(A36.got).length,tot=ach36list().length;
+  toast('<b>🏆 '+L36b('Достижение','Achievement','Erfolg')+': '+a[1]+' '+L36b(a[2],a[3],a[3])+'</b><br>+'+fmt(a[6])+' ₽ · '+n+'/'+tot,'');}
+function rec36(k,v){if(!(v>(A36.st[k]||0)))return;A36.st[k]=v;A36.dirty=1;}
+function ach36ev(k,v){if(k==='drift'){rec36('drift',v);A36.st.driftT=(A36.st.driftT||0)+v;A36.dirty=1;if(v>=500)ach36give('d500');if(A36.st.driftT>=5000)ach36give('d5k');}}
+let A36T=0;
+function ach36tick(dt){if(G.state!=='play'||G.scene==='menu'||!G.mode)return;A36.sess+=dt;A36.st.live=(A36.st.live||0)+dt;A36T+=dt;if(A36T<1)return;A36T=0;
+  const m=G.money||0,v=G.viewers||0;rec36('money',m);rec36('viewers',Math.round(v));
+  if(m>=1e4)ach36give('m10k');if(m>=1e5)ach36give('m100k');if(m>=1e6)ach36give('m1m');
+  if(v>=500)ach36give('v500');if(v>=2000)ach36give('v2k');if(v>=1e4)ach36give('v10k');
+  if(G.heat>=3)ach36give('h3');if(G.heat>=5)ach36give('h5');
+  const r=(typeof REGION!=='undefined'&&REGION.cur)||'city';A36.st.reg=A36.st.reg||{};if(!A36.st.reg[r]){A36.st.reg[r]=1;A36.dirty=1;}
+  if(r!=='city'&&['village','road','sea','air'].includes(r))ach36give('r_'+r);if(['city','village','road','sea','air'].every(k=>A36.st.reg[k]))ach36give('r_all');
+  const c=pl.car;if(c){ach36give('car');if(c.type==='hyper35')ach36give('hyper');const sp=Math.round(Math.hypot(c.vx,c.vy)/5);rec36('speed',sp);if(sp>=150)ach36give('s150');if(sp>=250)ach36give('s250');
+    const h=G.clock||12;if(h>=0&&h<5)ach36give('night');if(c.tune&&c.tune.turbo35>=3)ach36give('turbo');}
+  if(pl.plane&&pl.plane.heli35)ach36give('heli');if(pl.boat)ach36give('boat');
+  if((G.kos||0)>=10)ach36give('ko10');A36.st.kos=Math.max(A36.st.kos||0,0);if((G.jumps||0)>=1)ach36give('jump');
+  if(A36.sess>=600)ach36give('t10');if(A36.st.live>=3600)ach36give('t60');
+  try{if(JSON.parse(localStorage.getItem('gs_promo36')||'[]').length)ach36give('promo');}catch(e){}
+  if(A36.dirty){A36.dirty=0;ach36save();}}
+{let lastKos=0;const o=tick19;tick19=function(dt){o.apply(this,arguments);try{const k=G.kos||0;if(k>lastKos){A36.st.kosT=(A36.st.kosT||0)+(k-lastKos);if(A36.st.kosT>=100)ach36give('ko100');}lastKos=k;ach36tick(dt);}catch(e){}};}
+{const o=startMode;startMode=function(){A36.sess=0;return o.apply(this,arguments);};}
+function openAch36(){let el=$('ach36');if(el)el.remove();el=document.createElement('div');el.id='ach36';
+  el.style.cssText='position:fixed;inset:0;z-index:200;display:flex;align-items:center;justify-content:center;background:rgba(0,0,0,.6);padding:10px';
+  const L=ach36list(),n=L.filter(a=>A36.got[a[0]]).length,S=A36.st;
+  const rec=[[L36b('Макс. скорость','Top speed','Höchstgeschw.'),(S.speed||0)+' км/ч'],[L36b('Лучший дрифт','Best drift','Bester Drift'),fmt(Math.round(S.drift||0))],[L36b('Макс. зрителей','Max viewers','Max. Zuschauer'),fmt(S.viewers||0)],[L36b('Макс. денег','Max money','Max. Geld'),fmt(S.money||0)+' ₽'],[L36b('В эфире всего','Total live','Live gesamt'),Math.floor((S.live||0)/60)+' '+L36b('мин','min','Min')]];
+  el.innerHTML='<div class="panel" style="width:min(94vw,560px);max-height:88vh;overflow:auto;padding:16px;border-radius:18px"><div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:8px"><div style="font:800 21px Rubik,sans-serif">🏆 '+L36b('Достижения','Achievements','Erfolge')+' '+n+'/'+L.length+'</div><button class="btn ghost" id="ach36x" type="button" style="padding:6px 14px">✕</button></div>'+
+   '<div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:6px;margin-bottom:12px">'+rec.map(r=>'<div style="background:rgba(255,255,255,.06);border-radius:10px;padding:6px 10px"><div style="font-size:12px;opacity:.7">'+r[0]+'</div><div style="font-weight:800;color:#ffd23f">'+r[1]+'</div></div>').join('')+'</div>'+
+   L.map(a=>{const g=A36.got[a[0]];return '<div style="display:flex;gap:10px;align-items:center;padding:7px 4px;border-top:1px solid rgba(255,255,255,.07);opacity:'+(g?1:.55)+'"><div style="font-size:24px;width:32px;text-align:center;filter:'+(g?'none':'grayscale(1)')+'">'+a[1]+'</div><div style="flex:1"><div style="font-weight:800">'+L36b(a[2],a[3],a[3])+(g?' ✅':'')+'</div><div style="font-size:13px;opacity:.8">'+L36b(a[4],a[5],a[5])+'</div></div><div style="font-weight:800;color:#ffd23f;white-space:nowrap">+'+fmt(a[6])+' ₽</div></div>';}).join('')+'</div>';
+  document.body.appendChild(el);$('ach36x').onclick=()=>el.remove();el.addEventListener('click',e=>{if(e.target===el)el.remove();});}
+/* ---------- Telegram promo banner (site/APK only) ---------- */
+function tgGo36(){try{window.open(TG36,'_blank');}catch(e){}ach36give('tg');
+  if(!localStorage.getItem('gs_tgbonus36')){try{localStorage.setItem('gs_tgbonus36','1');localStorage.setItem('gs_promoPend36',String((+localStorage.getItem('gs_promoPend36')||0)+100000));}catch(e){}
+    toast('<b>🎁 +100 000 ₽ '+L36b('за переход в наш Telegram!','for visiting our Telegram!','für den Besuch unseres Telegram!')+'</b><br>'+L36b('Деньги придут, когда начнёшь игру','Added when you start a game','Wird beim Spielstart gutgeschrieben'),'');}
+  ui36b();}
+function ui36b(){
+  if(!$('css36b')){const st=document.createElement('style');st.id='css36b';st.textContent=`#tg36{display:flex;align-items:center;gap:10px;width:100%;box-sizing:border-box;margin:2px 0 4px;padding:9px 12px;border:0;border-radius:14px;cursor:pointer;color:#fff;text-align:left;
+  background:linear-gradient(135deg,#29a9eb,#1e6fd9);box-shadow:0 4px 18px rgba(41,169,235,.45);font:700 15px Rubik,sans-serif;animation:tgp36 2s ease-in-out infinite}
+  #tg36 .ic{flex:none;width:36px;height:36px;border-radius:50%;background:#fff;display:flex;align-items:center;justify-content:center}
+  #tg36 small{display:block;font-weight:500;opacity:.92;font-size:12px}
+  #tg36 .bn{margin-left:auto;background:#ffd23f;color:#141008;font-weight:900;border-radius:999px;padding:4px 9px;font-size:13px;white-space:nowrap}
+  @keyframes tgp36{0%,100%{transform:scale(1)}50%{transform:scale(1.025)}}`;document.head.appendChild(st);}
+  const box=document.querySelector('#menu .mbtns');if(box&&!$('bAch36')){const r=$('row36')||box;const b=document.createElement('button');b.className='btn ghost';b.id='bAch36';b.type='button';b.onclick=openAch36;r.insertBefore?r.insertBefore(b,r.firstChild):r.appendChild(b);}
+  const pz=$('pause');if(pz&&!$('bAchP36')){const b=document.createElement('button');b.className='btn ghost';b.id='bAchP36';b.type='button';b.onclick=openAch36;const ref=$('bPromoP36');ref?ref.after(b):pz.appendChild(b);}
+  const t='🏆 '+L36b('Достижения','Achievements','Erfolge');if($('bAch36'))$('bAch36').textContent=t;if($('bAchP36'))$('bAchP36').textContent=t;
+  if(!STORE34&&box&&!$('tg36')){const b=document.createElement('button');b.id='tg36';b.type='button';b.onclick=tgGo36;box.insertBefore(b,box.firstChild);}
+  const tb=$('tg36');if(tb){const done=!!localStorage.getItem('gs_tgbonus36');
+    tb.innerHTML='<span class="ic"><svg width="22" height="22" viewBox="0 0 24 24"><path fill="#29a9eb" d="M21.9 4.6 18.6 20c-.2 1-.9 1.3-1.8.8l-5-3.7-2.4 2.3c-.3.3-.5.5-1 .5l.4-5.1 9.2-8.3c.4-.4-.1-.6-.6-.2L6 13.4l-4.9-1.5c-1.1-.3-1.1-1.1.2-1.6L20.5 3c.9-.3 1.7.2 1.4 1.6z"/></svg></span><span>'+
+     (done?L36b('Наш Telegram','Our Telegram','Unser Telegram'):L36b('Кликай за бонусом!','Tap for a bonus!','Tippe für einen Bonus!'))+'<small>'+(done?L36b('Коды недели, обновы и приколы','Weekly codes, updates and memes','Wochencodes, Updates und Memes'):L36b('Зайди в наш ТГК — получи деньги в игре','Visit our Telegram channel and get in-game cash','Besuche unseren Kanal und erhalte Spielgeld'))+'</small></span><span class="bn">'+(done?'📢':'+100 000 ₽')+'</span>';}
+}
+{const o=setLang6;setLang6=function(){const r=o.apply(this,arguments);try{ui36b();}catch(e){}return r;};}
+setTimeout(()=>{try{ui36b();if($('bTg36'))$('bTg36').onclick=tgGo36;if($('promo36tg'))$('promo36tg').onclick=tgGo36;}catch(e){}},0);
+{const o=openPromo36;openPromo36=function(){o();try{if($('promo36tg'))$('promo36tg').onclick=tgGo36;}catch(e){}};}
 
 
 /* ================= screens & loop ================= */
